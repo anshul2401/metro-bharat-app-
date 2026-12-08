@@ -163,9 +163,9 @@ class NewsDetailsState extends State<NewsDetails> {
     );
 
     _rewardedAd!.setImmersiveMode(true);
-    _rewardedAd!.show(onUserEarnedReward: (RewardedAd ad, RewardItem reward) {
-      print('$ad with reward $RewardItem(${reward.amount}, ${reward.type}');
-    });
+    // _rewardedAd!.show(onUserEarnedReward: (RewardedAd ad, RewardItem reward) {
+    //   print('$ad with reward $RewardItem(${reward.amount}, ${reward.type}');
+    // });
     _rewardedAd = null;
   }
 

@@ -108,7 +108,6 @@ class PushNotificationService {
     var androidPlatformChannelSpecifics = AndroidNotificationDetails(
       'com.wrteam.news',
       'news',
-      'news',
       largeIcon: FilePathAndroidBitmap(largeIconPath),
       styleInformation: bigPictureStyleInformation,
     );
@@ -122,7 +121,6 @@ class PushNotificationService {
       String title, String msg, String type) async {
     var androidPlatformChannelSpecifics = AndroidNotificationDetails(
       'com.wrteam.news',
-      'news',
       'news',
       importance: Importance.max,
       priority: Priority.high,

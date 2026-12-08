@@ -99,8 +99,8 @@ class SplashState extends State<Splash> with TickerProviderStateMixin {
         body: Stack(
       children: [
         Image.asset(
-          "assets/images/splash.png",
-          fit: BoxFit.fitHeight,
+          "assets/images/icon.jpeg",
+          fit: BoxFit.fitWidth,
           height: 100 * MediaQuery.of(context).size.height,
         ),
         // Align(

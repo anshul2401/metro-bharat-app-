@@ -14,6 +14,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_svg/svg.dart';
 
 import 'package:http/http.dart' as http;
+
 import 'package:http/http.dart';
 
 import 'package:intl/intl.dart';
@@ -416,25 +417,15 @@ class HomeState extends State<Home> {
                       icon: Icon(
                         Icons.home,
                       ),
-                      title: Text(
-                        'Home',
-                      ),
-                    ),
-                    BottomNavigationBarItem(
-                      icon: Icon(
-                        Icons.tv,
-                      ),
-                      title: Text(
-                        'Live T.V.',
-                      ),
+                      label: 'Home',
                     ),
                     BottomNavigationBarItem(
                       icon: Icon(Icons.notifications),
-                      title: Text('Shorts'),
+                      label: 'Shorts',
                     ),
                     BottomNavigationBarItem(
                       icon: Icon(Icons.event),
-                      title: Text('Events'),
+                      label: 'Events',
                     ),
                   ],
                   currentIndex: _selectedIndex,
@@ -507,19 +498,7 @@ class HomeState extends State<Home> {
 
   //when dynamic link share that's open in app used this function
   void initDynamicLinks() async {
-    FirebaseDynamicLinks.instance.onLink(
-        onSuccess: (PendingDynamicLinkData? dynamicLink) async {
-      final Uri? deepLink = dynamicLink?.link;
-
-      if (deepLink != null) {
-        if (deepLink.queryParameters.length > 0) {
-          String id = deepLink.queryParameters['id']!;
-          getNewsById(id);
-        }
-      }
-    }, onError: (OnLinkErrorException e) async {
-      print(e.message);
-    });
+    FirebaseDynamicLinks.instance.onLink;
   }
 
   updateParent() {
@@ -609,15 +588,6 @@ class HomeState extends State<Home> {
                 backgroundColor: Theme.of(context).colorScheme.boxColor,
                 type: BottomNavigationBarType.fixed,
                 items: <BottomNavigationBarItem>[
-                  BottomNavigationBarItem(
-                      icon: SvgPicture.asset("assets/images/home_icon.svg",
-                          semanticsLabel: 'livetv',
-                          height: 20.0,
-                          width: 20.0,
-                          color: _selectedIndex == 0
-                              ? colors.primary
-                              : Theme.of(context).colorScheme.fontColor),
-                      label: "Live T.V."),
                   BottomNavigationBarItem(
                       icon: SvgPicture.asset("assets/images/saved_icon.svg",
                           semanticsLabel: 'saved',
@@ -1795,601 +1765,443 @@ class HomePageState extends State<HomePage> with TickerProviderStateMixin {
                     body: Container(
                         child: SingleChildScrollView(child: viewEvents())),
                   )
-                : widget.isLiveTvPage
-                    ? Scaffold(
-                        appBar: fullscreen
-                            ? null
-                            : AppBar(
-                                title: GestureDetector(
-                                  onTap: () {
-                                    showMe(context);
-                                  },
-                                  child: Row(
-                                    children: [
-                                      Container(
-                                        width: 70,
-                                        child: Padding(
-                                          padding: const EdgeInsets.only(
-                                              right: 0, left: 10),
-                                          child:
-                                              Image.network(selectedChannelImg),
-                                        ),
-                                      ),
-                                      Icon(Icons.arrow_drop_down),
-                                    ],
-                                  ),
-                                ),
-                                actions: [
-                                  // TODO: add here the search bar
-                                  GestureDetector(
-                                    onTap: () {
-                                      Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (context) =>
-                                                FilterNetworkListPage(),
-                                          ));
-                                    },
+                : Scaffold(
+                    appBar: fullscreen
+                        ? null
+                        : AppBar(
+                            title: GestureDetector(
+                              onTap: () {
+                                showMe(context);
+                              },
+                              child: Row(
+                                children: [
+                                  Container(
+                                    width: 70,
                                     child: Padding(
-                                      padding: const EdgeInsets.only(right: 8),
-                                      child: IconButton(
-                                          onPressed: () {
-                                            Navigator.push(
-                                                context,
-                                                MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      FilterNetworkListPage(),
-                                                ));
-                                          },
-                                          icon: Icon(
-                                            Icons.search_rounded,
-                                            size: 35,
-                                            color: Colors.white,
-                                          )),
+                                      padding: const EdgeInsets.only(
+                                          right: 0, left: 10),
+                                      child: Image.network(selectedChannelImg),
                                     ),
                                   ),
-                                  GestureDetector(
-                                    onTap: () {
-                                      Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (context) => Live(
-                                              liveNews: isliveNews,
-                                            ),
-                                          ));
-                                    },
-                                    child: Container(
-                                      padding: EdgeInsets.only(right: 20),
-                                      // decoration: BoxDecoration(
-                                      //   borderRadius: BorderRadius.circular(15),
-                                      //   color: Colors.red,
-                                      // ),
-                                      alignment: Alignment.center,
-                                      child: Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [],
-                                      ),
-                                    ),
-                                  ),
+                                  Icon(Icons.arrow_drop_down),
                                 ],
-                                backgroundColor: Colors.red,
-                                foregroundColor: Colors.white,
-                                elevation: 0,
                               ),
-                        drawer: Container(
-                          width: MediaQuery.of(context).size.width * 1,
-                          child: Drawer(
-                            child: Drawermain(),
+                            ),
+                            actions: [
+                              // TODO: add here the search bar
+                              GestureDetector(
+                                onTap: () {
+                                  Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            FilterNetworkListPage(),
+                                      ));
+                                },
+                                child: Padding(
+                                  padding: const EdgeInsets.only(right: 8),
+                                  child: IconButton(
+                                      onPressed: () {
+                                        Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (context) =>
+                                                  FilterNetworkListPage(),
+                                            ));
+                                      },
+                                      icon: Icon(
+                                        Icons.search_rounded,
+                                        size: 35,
+                                        color: Colors.white,
+                                      )),
+                                ),
+                              ),
+                            ],
+                            backgroundColor: Colors.red,
+                            foregroundColor: Colors.white,
+                            elevation: 0,
                           ),
+                    drawer: Container(
+                      width: MediaQuery.of(context).size.width * 0.9,
+                      child: Drawer(
+                        child: Drawermain(),
+                      ),
+                    ),
+                    key: _scaffoldKey,
+                    body: SafeArea(
+                      child: Padding(
+                        padding: const EdgeInsetsDirectional.only(
+                          start: 15.0,
+                          end: 15.0,
+                          bottom: 10.0,
                         ),
-                        body: Center(
-                          child: getLiveTv(),
-                        ),
-                      )
-                    : Scaffold(
-                        appBar: fullscreen
-                            ? null
-                            : AppBar(
-                                title: GestureDetector(
-                                  onTap: () {
-                                    showMe(context);
-                                  },
-                                  child: Row(
+                        child: NestedScrollView(
+                          physics: AlwaysScrollableScrollPhysics(),
+                          controller: scrollController,
+                          clipBehavior: Clip.none,
+                          headerSliverBuilder:
+                              (BuildContext context, bool innerBoxIsScrolled) {
+                            return <Widget>[
+                              new SliverList(
+                                delegate: new SliverChildListDelegate([
+                                  // weatherDataView(),
+                                  // liveWithSearchView(),
+                                  // viewBreakingNews(),
+                                  // viewRecentContent(),
+                                  // CUR_USERID != "" && CATID != ""
+                                  //     ? viewUserNewsContent()
+                                  //     : Container(),
+                                  // catText(),
+                                  // tabBarData(),
+                                  // subTabData(),
+                                  // const SizedBox(
+                                  //   height: 20,
+                                  // ),
+                                  // weatherDataView(),
+                                  SizedBox(
+                                    height: 20,
+                                  ),
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       Container(
-                                        width: 70,
-                                        child: Padding(
-                                          padding: const EdgeInsets.only(
-                                              right: 0, left: 10),
-                                          child:
-                                              Image.network(selectedChannelImg),
+                                        padding: EdgeInsets.all(5),
+                                        decoration: BoxDecoration(
+                                          color: Colors.red,
+                                          backgroundBlendMode: BlendMode.srcIn,
+                                          borderRadius:
+                                              BorderRadius.circular(3),
+                                          gradient: LinearGradient(
+                                            colors: [Colors.red, Colors.orange],
+                                          ),
+                                        ),
+                                        width:
+                                            MediaQuery.of(context).size.width *
+                                                0.2,
+                                        height: 25,
+                                        child: Text(
+                                          'Breaking',
+                                          style: TextStyle(
+                                            color: Colors.yellow,
+                                            fontWeight: FontWeight.bold,
+                                          ),
                                         ),
                                       ),
-                                      Icon(Icons.arrow_drop_down),
+                                      Container(
+                                        decoration: BoxDecoration(
+                                          color: Color.fromRGBO(0, 0, 139, 1),
+                                        ),
+                                        width:
+                                            MediaQuery.of(context).size.width *
+                                                0.72,
+                                        height: 25,
+                                        child: Marquee(
+                                          fadingEdgeStartFraction: 0.05,
+                                          text: breakingNews(),
+                                          scrollAxis: Axis.horizontal,
+                                          style: TextStyle(
+                                            color: Colors.white,
+                                            fontStyle: FontStyle.italic,
+                                          ),
+                                          blankSpace: 300,
+                                        ),
+                                      ),
                                     ],
                                   ),
-                                ),
-                                actions: [
-                                  // TODO: add here the search bar
-                                  GestureDetector(
-                                    onTap: () {
-                                      Navigator.push(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (context) =>
-                                                FilterNetworkListPage(),
-                                          ));
-                                    },
-                                    child: Padding(
-                                      padding: const EdgeInsets.only(right: 8),
-                                      child: IconButton(
-                                          onPressed: () {
-                                            Navigator.push(
-                                                context,
-                                                MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      FilterNetworkListPage(),
-                                                ));
-                                          },
-                                          icon: Icon(
-                                            Icons.search_rounded,
-                                            size: 35,
-                                            color: Colors.white,
-                                          )),
-                                    ),
-                                  ),
-                                  GestureDetector(
-                                    onTap: () {
-                                      // Navigator.push(
-                                      //     context,
-                                      //     MaterialPageRoute(
-                                      //       builder: (context) => Live(
-                                      //         liveNews: isliveNews,
-                                      //       ),
-                                      //     ));
-                                      setState(() {
-                                        showLiveTv = true;
-                                      });
-                                    },
-                                    child: Container(
-                                      padding: EdgeInsets.only(right: 20),
-                                      // decoration: BoxDecoration(
-                                      //   borderRadius: BorderRadius.circular(15),
-                                      //   color: Colors.red,
-                                      // ),
-                                      alignment: Alignment.center,
-                                      child: Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          SvgPicture.asset(
-                                            "assets/images/live_news.svg",
-                                            semanticsLabel: 'live news',
-                                            height: 21.0,
-                                            width: 21.0,
-                                            color: Colors.white,
-                                          ),
+
+                                  // catShimmer()
+                                ]),
+                              ),
+                              SliverAppBar(
+                                toolbarHeight: 0,
+                                titleSpacing: 0,
+                                pinned: true,
+                                bottom: catList.length != 0
+                                    ? PreferredSize(
+                                        preferredSize: Size.fromHeight(
+                                          catList[_tc!.index].subData!.length !=
+                                                  0
+                                              ? 90
+                                              : 53,
+                                        ),
+                                        child: Column(children: [
+                                          tabBarData(),
+                                          subTabData(),
+
                                           SizedBox(
                                             height: 5,
                                           ),
+
+                                          // weatherDataView(),
+                                          // getLiveTv(),
+                                        ]))
+                                    : PreferredSize(
+                                        preferredSize: Size.fromHeight(34),
+                                        child: catShimmer()),
+                                backgroundColor: isDark!
+                                    ? colors.tempdarkColor
+                                    : colors.bgColor,
+                                elevation: 0,
+                                floating: true,
+                              ),
+                              new SliverList(
+                                delegate: new SliverChildListDelegate([
+                                  // weatherDataView(),
+                                  // liveWithSearchView(),
+                                  // viewBreakingNews(),
+                                  // viewRecentContent(),
+                                  // CUR_USERID != "" && CATID != ""
+                                  //     ? viewUserNewsContent()
+                                  //     : Container(),
+                                  // catText(),
+                                  // tabBarData(),
+                                  // subTabData(),
+                                  // const SizedBox(
+                                  //   height: 20,
+                                  // ),
+                                  // weatherDataView(),
+                                  adList.isEmpty
+                                      ? Container()
+                                      : Container(
+                                          height: 150,
+                                          width:
+                                              MediaQuery.of(context).size.width,
+                                          child: Image(
+                                            fit: BoxFit.fitWidth,
+                                            image: NetworkImage(adList[0]),
+                                          )),
+
+                                  _tc!.index == 0
+                                      ? viewBreakingNews()
+                                      : Container(),
+                                  // SizedBox(
+                                  //   height: 20,
+                                  // ),
+                                  // weatherDataView(),
+                                  // catShimmer()
+                                  // viewRecentContent(),
+                                  SizedBox(
+                                    height: 15,
+                                  ),
+                                  // weatherDataView(),
+                                  // SizedBox(
+                                  //   height: 20,
+                                  // ),
+
+                                  Padding(
+                                    padding:
+                                        EdgeInsetsDirectional.only(start: 0.0),
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        color: Colors.black,
+                                        borderRadius: BorderRadius.circular(5),
+                                      ),
+                                      padding: EdgeInsets.only(left: 8, top: 0),
+                                      child: Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
+                                        children: [
                                           Text(
-                                            'Live T.V.',
-                                            style: TextStyle(
+                                            catList[_tc!.index].categoryName!,
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .subtitle1
+                                                ?.copyWith(
+                                                    color: Theme.of(context)
+                                                        .colorScheme
+                                                        .lightColor,
+                                                    fontWeight:
+                                                        FontWeight.w600),
+                                          ),
+                                          PopupMenuButton<String>(
+                                            icon: Icon(
+                                              Icons.sort,
                                               color: Colors.white,
-                                              fontSize: 10,
                                             ),
+                                            onSelected: (val) {
+                                              SubHome2 s = SubHome2();
+                                              s = subHome;
+
+                                              setState(() {
+                                                sortBy = val;
+                                                subHome = SubHome2(
+                                                    subCatId: s.subCatId,
+                                                    curTabId: s.curTabId,
+                                                    index: s.index,
+                                                    isSubCat: s.isSubCat,
+                                                    catList: s.catList,
+                                                    scrollController:
+                                                        s.scrollController,
+                                                    channelName: s.channelName,
+                                                    sortOption: val);
+                                                // sortBy = val!;
+                                              });
+                                              print(subHome.sortOption);
+                                            },
+                                            itemBuilder:
+                                                (BuildContext context) {
+                                              return {
+                                                'Date(Newest)',
+                                                'Most Liked',
+                                                'Most Viewd',
+                                                'Date(Oldest)'
+                                              }.map((String choice) {
+                                                return PopupMenuItem<String>(
+                                                  value: choice,
+                                                  child: Text(choice),
+                                                );
+                                              }).toList();
+                                            },
                                           ),
                                         ],
                                       ),
                                     ),
                                   ),
-                                ],
-                                backgroundColor: Colors.red,
-                                foregroundColor: Colors.white,
-                                elevation: 0,
+                                ]),
                               ),
-                        drawer: Container(
-                          width: MediaQuery.of(context).size.width * 0.9,
-                          child: Drawer(
-                            child: Drawermain(),
-                          ),
+                            ];
+                          },
+
+                          body: catList.length != 0
+                              ? TabBarView(
+                                  controller: _tc,
+
+                                  //key: _key,
+                                  children: new List<Widget>.generate(
+                                      _tc!.length, (int index) {
+                                    // return viewRecentContent();
+                                    return isTab
+                                        ? SubHome2(
+                                            curTabId: catList[index].id,
+                                            isSubCat: false,
+                                            scrollController: scrollController,
+                                            catList: catList,
+                                            subCatId: "0",
+                                            index: index,
+                                            channelName: selectedChannelName,
+                                            sortOption: sortBy,
+                                          )
+                                        : subHome;
+                                    // : Padding(
+                                    //     padding: const EdgeInsets.only(
+                                    //         top: 8.0, left: 7),
+                                    //     child: ListView.builder(
+                                    //         shrinkWrap: true,
+                                    //         itemCount: catList[index]
+                                    //             .subData!
+                                    //             .length,
+                                    //         itemBuilder: (context, indexx) {
+                                    //           print(catList[index]
+                                    //               .subData![indexx]
+                                    //               .id);
+                                    //           return Column(
+                                    //             mainAxisSize:
+                                    //                 MainAxisSize.min,
+                                    //             crossAxisAlignment:
+                                    //                 CrossAxisAlignment
+                                    //                     .start,
+                                    //             mainAxisAlignment:
+                                    //                 MainAxisAlignment.start,
+                                    //             children: [
+                                    //               Container(
+                                    //                 decoration:
+                                    //                     BoxDecoration(
+                                    //                   color: Colors.black,
+                                    //                   borderRadius:
+                                    //                       BorderRadius
+                                    //                           .circular(5),
+                                    //                 ),
+                                    //                 child: Padding(
+                                    //                   padding:
+                                    //                       const EdgeInsets
+                                    //                           .all(8.0),
+                                    //                   child: Text(
+                                    //                     catList[index]
+                                    //                         .subData![
+                                    //                             indexx]
+                                    //                         .subCatName!,
+                                    //                     style: TextStyle(
+                                    //                         color: Colors
+                                    //                             .white),
+                                    //                   ),
+                                    //                 ),
+                                    //               ),
+                                    //               Container(
+                                    //                 height: 300,
+                                    //                 child: SubHome(
+                                    //                   curTabId:
+                                    //                       catList[index].id,
+                                    //                   isSubCat: false,
+                                    //                   scrollController:
+                                    //                       scrollController,
+                                    //                   catList: catList,
+                                    //                   subCatId: catList[
+                                    //                           index]
+                                    //                       .subData![indexx]
+                                    //                       .id,
+                                    //                   index: index,
+                                    //                   channelName:
+                                    //                       selectedChannelName,
+                                    //                 ),
+                                    //               ),
+                                    //             ],
+                                    //           );
+                                    //         }),
+                                    //   );
+                                  }),
+                                )
+                              : contentShimmer(context),
+                          // subHome = SubHome(
+                          //               subCatId: "0",
+                          //               curTabId: catList[tcIndex].id!,
+                          //               index: tcIndex,
+                          //               isSubCat: true,
+                          //               catList: catList,
+                          //               scrollController: scrollController,
+                          //               channelName: selectedChannelName,
+                          //             );
+                          // body: catList.length != 0
+                          //     ? SingleChildScrollView(
+                          //         // physics: ClampingScrollPhysics(),
+
+                          //         child: Container(
+                          //           height: 900,
+                          //           width: MediaQuery.of(context).size.width,
+                          //           child: Column(
+                          //             mainAxisAlignment: MainAxisAlignment.end,
+                          //             children: [
+                          //               viewBreakingNews(),
+                          //               Container(
+                          //                 height: 900,
+                          //                 width: MediaQuery.of(context).size.width,
+                          //                 child: ListView.builder(
+                          //                     itemCount: _tc!.length,
+                          //                     shrinkWrap: true,
+                          //                     itemBuilder: (context, index) {
+                          //                       return isTab
+                          //                           ? SubHome(
+                          //                               curTabId: catList[index].id,
+                          //                               isSubCat: false,
+                          //                               scrollController:
+                          //                                   scrollController,
+                          //                               catList: catList,
+                          //                               subCatId: "0",
+                          //                               index: index,
+                          //                             )
+                          //                           : subHome;
+                          //                     }),
+                          //               ),
+                          //             ],
+                          //           ),
+                          //         ),
+                          //       )
+                          //     : contentShimmer(context),
                         ),
-                        key: _scaffoldKey,
-                        body: SafeArea(
-                          child: Padding(
-                            padding: const EdgeInsetsDirectional.only(
-                              start: 15.0,
-                              end: 15.0,
-                              bottom: 10.0,
-                            ),
-                            child: NestedScrollView(
-                              physics: AlwaysScrollableScrollPhysics(),
-                              controller: scrollController,
-                              clipBehavior: Clip.none,
-                              headerSliverBuilder: (BuildContext context,
-                                  bool innerBoxIsScrolled) {
-                                return <Widget>[
-                                  new SliverList(
-                                    delegate: new SliverChildListDelegate([
-                                      // weatherDataView(),
-                                      // liveWithSearchView(),
-                                      // viewBreakingNews(),
-                                      // viewRecentContent(),
-                                      // CUR_USERID != "" && CATID != ""
-                                      //     ? viewUserNewsContent()
-                                      //     : Container(),
-                                      // catText(),
-                                      // tabBarData(),
-                                      // subTabData(),
-                                      // const SizedBox(
-                                      //   height: 20,
-                                      // ),
-                                      // weatherDataView(),
-                                      (isliveNews == "" && isliveNews == null)
-                                          ? Container()
-                                          : showLiveTv
-                                              ? getLiveTv()
-                                              : Container(
-                                                  height: 10,
-                                                ),
-                                      Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          Container(
-                                            padding: EdgeInsets.all(5),
-                                            decoration: BoxDecoration(
-                                              color: Colors.red,
-                                              backgroundBlendMode:
-                                                  BlendMode.srcIn,
-                                              borderRadius:
-                                                  BorderRadius.circular(3),
-                                              gradient: LinearGradient(colors: [
-                                                Colors.red,
-                                                Colors.orange
-                                              ]),
-                                            ),
-                                            width: MediaQuery.of(context)
-                                                    .size
-                                                    .width *
-                                                0.2,
-                                            height: 25,
-                                            child: Text(
-                                              'Breaking',
-                                              style: TextStyle(
-                                                color: Colors.yellow,
-                                                fontWeight: FontWeight.bold,
-                                              ),
-                                            ),
-                                          ),
-                                          Container(
-                                            decoration: BoxDecoration(
-                                              color:
-                                                  Color.fromRGBO(0, 0, 139, 1),
-                                            ),
-                                            width: MediaQuery.of(context)
-                                                    .size
-                                                    .width *
-                                                0.72,
-                                            height: 25,
-                                            child: Marquee(
-                                              fadingEdgeStartFraction: 0.05,
-                                              text: breakingNews(),
-                                              scrollAxis: Axis.horizontal,
-                                              style: TextStyle(
-                                                color: Colors.white,
-                                                fontStyle: FontStyle.italic,
-                                              ),
-                                              blankSpace: 300,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-
-                                      // catShimmer()
-                                    ]),
-                                  ),
-                                  SliverAppBar(
-                                    toolbarHeight: 0,
-                                    titleSpacing: 0,
-                                    pinned: true,
-                                    bottom: catList.length != 0
-                                        ? PreferredSize(
-                                            preferredSize: Size.fromHeight(
-                                              catList[_tc!.index]
-                                                          .subData!
-                                                          .length !=
-                                                      0
-                                                  ? 90
-                                                  : 53,
-                                            ),
-                                            child: Column(children: [
-                                              tabBarData(),
-                                              subTabData(),
-
-                                              SizedBox(
-                                                height: 5,
-                                              ),
-
-                                              // weatherDataView(),
-                                              // getLiveTv(),
-                                            ]))
-                                        : PreferredSize(
-                                            preferredSize: Size.fromHeight(34),
-                                            child: catShimmer()),
-                                    backgroundColor: isDark!
-                                        ? colors.tempdarkColor
-                                        : colors.bgColor,
-                                    elevation: 0,
-                                    floating: true,
-                                  ),
-                                  new SliverList(
-                                    delegate: new SliverChildListDelegate([
-                                      // weatherDataView(),
-                                      // liveWithSearchView(),
-                                      // viewBreakingNews(),
-                                      // viewRecentContent(),
-                                      // CUR_USERID != "" && CATID != ""
-                                      //     ? viewUserNewsContent()
-                                      //     : Container(),
-                                      // catText(),
-                                      // tabBarData(),
-                                      // subTabData(),
-                                      // const SizedBox(
-                                      //   height: 20,
-                                      // ),
-                                      // weatherDataView(),
-                                      adList.isEmpty
-                                          ? Container()
-                                          : Container(
-                                              height: 150,
-                                              width: MediaQuery.of(context)
-                                                  .size
-                                                  .width,
-                                              child: Image(
-                                                fit: BoxFit.fitWidth,
-                                                image: NetworkImage(adList[0]),
-                                              )),
-
-                                      _tc!.index == 0
-                                          ? viewBreakingNews()
-                                          : Container(),
-                                      // SizedBox(
-                                      //   height: 20,
-                                      // ),
-                                      // weatherDataView(),
-                                      // catShimmer()
-                                      // viewRecentContent(),
-                                      SizedBox(
-                                        height: 15,
-                                      ),
-                                      // weatherDataView(),
-                                      // SizedBox(
-                                      //   height: 20,
-                                      // ),
-
-                                      Padding(
-                                        padding: EdgeInsetsDirectional.only(
-                                            start: 0.0),
-                                        child: Container(
-                                          decoration: BoxDecoration(
-                                            color: Colors.black,
-                                            borderRadius:
-                                                BorderRadius.circular(5),
-                                          ),
-                                          padding:
-                                              EdgeInsets.only(left: 8, top: 0),
-                                          child: Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.center,
-                                            children: [
-                                              Text(
-                                                catList[_tc!.index]
-                                                    .categoryName!,
-                                                style: Theme.of(context)
-                                                    .textTheme
-                                                    .subtitle1
-                                                    ?.copyWith(
-                                                        color: Theme.of(context)
-                                                            .colorScheme
-                                                            .lightColor,
-                                                        fontWeight:
-                                                            FontWeight.w600),
-                                              ),
-                                              PopupMenuButton<String>(
-                                                icon: Icon(
-                                                  Icons.sort,
-                                                  color: Colors.white,
-                                                ),
-                                                onSelected: (val) {
-                                                  SubHome2 s = SubHome2();
-                                                  s = subHome;
-
-                                                  setState(() {
-                                                    sortBy = val;
-                                                    subHome = SubHome2(
-                                                        subCatId: s.subCatId,
-                                                        curTabId: s.curTabId,
-                                                        index: s.index,
-                                                        isSubCat: s.isSubCat,
-                                                        catList: s.catList,
-                                                        scrollController:
-                                                            s.scrollController,
-                                                        channelName:
-                                                            s.channelName,
-                                                        sortOption: val);
-                                                    // sortBy = val!;
-                                                  });
-                                                  print(subHome.sortOption);
-                                                },
-                                                itemBuilder:
-                                                    (BuildContext context) {
-                                                  return {
-                                                    'Date(Newest)',
-                                                    'Most Liked',
-                                                    'Most Viewd',
-                                                    'Date(Oldest)'
-                                                  }.map((String choice) {
-                                                    return PopupMenuItem<
-                                                        String>(
-                                                      value: choice,
-                                                      child: Text(choice),
-                                                    );
-                                                  }).toList();
-                                                },
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    ]),
-                                  ),
-                                ];
-                              },
-
-                              body: catList.length != 0
-                                  ? TabBarView(
-                                      controller: _tc,
-
-                                      //key: _key,
-                                      children: new List<Widget>.generate(
-                                          _tc!.length, (int index) {
-                                        // return viewRecentContent();
-                                        return isTab
-                                            ? SubHome2(
-                                                curTabId: catList[index].id,
-                                                isSubCat: false,
-                                                scrollController:
-                                                    scrollController,
-                                                catList: catList,
-                                                subCatId: "0",
-                                                index: index,
-                                                channelName:
-                                                    selectedChannelName,
-                                                sortOption: sortBy,
-                                              )
-                                            : subHome;
-                                        // : Padding(
-                                        //     padding: const EdgeInsets.only(
-                                        //         top: 8.0, left: 7),
-                                        //     child: ListView.builder(
-                                        //         shrinkWrap: true,
-                                        //         itemCount: catList[index]
-                                        //             .subData!
-                                        //             .length,
-                                        //         itemBuilder: (context, indexx) {
-                                        //           print(catList[index]
-                                        //               .subData![indexx]
-                                        //               .id);
-                                        //           return Column(
-                                        //             mainAxisSize:
-                                        //                 MainAxisSize.min,
-                                        //             crossAxisAlignment:
-                                        //                 CrossAxisAlignment
-                                        //                     .start,
-                                        //             mainAxisAlignment:
-                                        //                 MainAxisAlignment.start,
-                                        //             children: [
-                                        //               Container(
-                                        //                 decoration:
-                                        //                     BoxDecoration(
-                                        //                   color: Colors.black,
-                                        //                   borderRadius:
-                                        //                       BorderRadius
-                                        //                           .circular(5),
-                                        //                 ),
-                                        //                 child: Padding(
-                                        //                   padding:
-                                        //                       const EdgeInsets
-                                        //                           .all(8.0),
-                                        //                   child: Text(
-                                        //                     catList[index]
-                                        //                         .subData![
-                                        //                             indexx]
-                                        //                         .subCatName!,
-                                        //                     style: TextStyle(
-                                        //                         color: Colors
-                                        //                             .white),
-                                        //                   ),
-                                        //                 ),
-                                        //               ),
-                                        //               Container(
-                                        //                 height: 300,
-                                        //                 child: SubHome(
-                                        //                   curTabId:
-                                        //                       catList[index].id,
-                                        //                   isSubCat: false,
-                                        //                   scrollController:
-                                        //                       scrollController,
-                                        //                   catList: catList,
-                                        //                   subCatId: catList[
-                                        //                           index]
-                                        //                       .subData![indexx]
-                                        //                       .id,
-                                        //                   index: index,
-                                        //                   channelName:
-                                        //                       selectedChannelName,
-                                        //                 ),
-                                        //               ),
-                                        //             ],
-                                        //           );
-                                        //         }),
-                                        //   );
-                                      }),
-                                    )
-                                  : contentShimmer(context),
-                              // subHome = SubHome(
-                              //               subCatId: "0",
-                              //               curTabId: catList[tcIndex].id!,
-                              //               index: tcIndex,
-                              //               isSubCat: true,
-                              //               catList: catList,
-                              //               scrollController: scrollController,
-                              //               channelName: selectedChannelName,
-                              //             );
-                              // body: catList.length != 0
-                              //     ? SingleChildScrollView(
-                              //         // physics: ClampingScrollPhysics(),
-
-                              //         child: Container(
-                              //           height: 900,
-                              //           width: MediaQuery.of(context).size.width,
-                              //           child: Column(
-                              //             mainAxisAlignment: MainAxisAlignment.end,
-                              //             children: [
-                              //               viewBreakingNews(),
-                              //               Container(
-                              //                 height: 900,
-                              //                 width: MediaQuery.of(context).size.width,
-                              //                 child: ListView.builder(
-                              //                     itemCount: _tc!.length,
-                              //                     shrinkWrap: true,
-                              //                     itemBuilder: (context, index) {
-                              //                       return isTab
-                              //                           ? SubHome(
-                              //                               curTabId: catList[index].id,
-                              //                               isSubCat: false,
-                              //                               scrollController:
-                              //                                   scrollController,
-                              //                               catList: catList,
-                              //                               subCatId: "0",
-                              //                               index: index,
-                              //                             )
-                              //                           : subHome;
-                              //                     }),
-                              //               ),
-                              //             ],
-                              //           ),
-                              //         ),
-                              //       )
-                              //     : contentShimmer(context),
-                            ),
-                          ),
-                        ),
-                      );
+                      ),
+                    ),
+                  );
   }
 
   channelListContent() {

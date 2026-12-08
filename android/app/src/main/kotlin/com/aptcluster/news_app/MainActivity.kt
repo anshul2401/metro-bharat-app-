@@ -1,4 +1,4 @@
-package com.metromumbai.newsapp
+package com.vsr.news
 
 import io.flutter.embedding.android.FlutterActivity
 

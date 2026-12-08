@@ -189,26 +189,21 @@ Future<void> createDynamicLink(String id, int index, String title) async {
       packageName: packageName,
       minimumVersion: 1,
     ),
-    iosParameters: IosParameters(
-      bundleId: iosPackage,
-      minimumVersion: '1',
-      appStoreId: appStoreId,
-    ),
   );
 
-  final Uri longDynamicUrl = await parameters.buildUrl();
-  final ShortDynamicLink shortenedLink = await DynamicLinkParameters.shortenUrl(
-    longDynamicUrl,
-    new DynamicLinkParametersOptions(
-        shortDynamicLinkPathLength: ShortDynamicLinkPathLength.unguessable),
-  );
+  // final Uri longDynamicUrl = await parameters.buildUrl();
+  // final ShortDynamicLink shortenedLink = await DynamicLinkParameters.shortenUrl(
+  //   longDynamicUrl,
+  //   new DynamicLinkParametersOptions(
+  //       shortDynamicLinkPathLength: ShortDynamicLinkPathLength.unguessable),
+  // );
   var str =
       "${title}\n\n$appName\n\nYou can find our app from below url\n\nAndroid:\n"
       "$androidLink$packageName\n\n iOS:\n$iosLink$iosPackage";
 
-  final Uri shortUrl = shortenedLink.shortUrl;
+  // final Uri shortUrl = shortenedLink.shortUrl;
 
-  Share.share(shortUrl.toString(), subject: str);
+  //Share.share(shortUrl.toString(), subject: str);
 }
 
 //translate string based on language code

@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 final String appName = 'News App';
 
-final String packageName = 'com.metromumbai.newsapp';
+final String packageName = 'com.vsr.news';
 final String androidLink = 'https://play.google.com/store/apps/details?id=';
 
 final String iosPackage = 'com.wrteam.news';

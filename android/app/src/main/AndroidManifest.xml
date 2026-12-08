@@ -1,7 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.metromumbai.newsapp">
+    package="com.vsr.news">
    <application
-        android:label="Metro Bharat"
+        android:label="VSR News"
         android:icon="@mipmap/launcher_icon">
         <activity
             android:name=".MainActivity"
